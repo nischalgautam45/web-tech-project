@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Find Blood in Nepal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">LifeFlow Nepal</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="register.html">Become a Donor</a></li>
+            <li><a href="receiver.html">Find Blood</a></li>
+        </ul>
+    </nav>
+
+    <div class="receiver-container">
+        <h2 style="text-align: center;">Search for Donors in Nepal</h2>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search by Name (e.g. Rajesh )...">
+        </div>
+
+        <table id="donorTable">
+            <thead>
+                <tr>
+                    <th>Donor Name</th>
+                    <th>Blood Group</th>
+                    <th>City/Location</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Rajesh Hamal</td>
+                    <td><span class="blood-badge">A+</span></td>
+                    <td>Kathmandu</td>
+                    <td style="color: green;">Available</td>
+                    <td><button class="btn" style="padding: 5px 10px;">Contact</button></td>
+                </tr>
+                <tr>
+                    <td>Sita Thapa</td>
+                    <td><span class="blood-badge">O-</span></td>
+                    <td>Pokhara</td>
+                    <td style="color: green;">Available</td>
+                    <td><button class="btn" style="padding: 5px 10px;">Contact</button></td>
+                </tr>
+                <tr>
+                    <td>Harka Sampang</td>
+                    <td><span class="blood-badge">B+</span></td>
+                    <td>Dharan</td>
+                    <td style="color: orange;">On Call</td>
+                    <td><button class="btn" style="padding: 5px 10px;">Contact</button></td>
+                </tr>
+                <tr>
+                    <td>Sandip Lamichhane</td>
+                    <td><span class="blood-badge">AB+</span></td>
+                    <td>Lalitpur</td>
+                    <td style="color: green;">Available</td>
+                    <td><button class="btn" style="padding: 5px 10px;">Contact</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+    function filterTable() {
+        let input = document.getElementById("searchInput");
+        let filter = input.value.toUpperCase();
+        let table = document.getElementById("donorTable");
+        let tr = table.getElementsByTagName("tr");
+
+        for (let i = 1; i < tr.length; i++) {
+            
+            let tdCity = tr[i].getElementsByTagName("td")[2];
+            let tdName = tr[i].getElementsByTagName("td")[0];
+            let tdBlood = tr[i].getElementsByTagName("td")[1];
+
+            if (tdName || tdBlood || tdCity) {
+                let textValue = (tdName.textContent || tdBlood.textContent || tdCity.textContent);
+                if (textValue.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+    </script>
+</body>
+</html>
